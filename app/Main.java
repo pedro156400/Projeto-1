@@ -433,14 +433,13 @@ public class Main {
     public static void buscarMembroPorNome() {
         String nome = lerString("Digite o nome do membro: ");
 
-        for (Membro m : MembroDao.listar()) {
-            if (m.getNome().equalsIgnoreCase(nome.trim())) {
-                System.out.println(m);
-                return;
-            }
-        }
+        Membro m = MembroDao.buscarNome(nome);
 
-        System.out.println("Membro não encontrado!");
+        if (m != null) {
+            System.out.println(m);
+        } else {
+            System.out.println("Membro não encontrado!");
+        }
     }
 
     public static void atualizarMembro() {

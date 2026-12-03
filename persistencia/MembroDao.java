@@ -105,7 +105,6 @@ public class MembroDao {
     public static Membro buscarId(int id) {
         File arquivo = new File(Arquivos.raizMembros + id + ".txt");
         if (!arquivo.exists()) {
-            System.out.println("Membro não encontrado!");
             return null;
         }
         return leArquivoMembro(id + ".txt");

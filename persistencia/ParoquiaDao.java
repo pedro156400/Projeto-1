@@ -122,7 +122,6 @@ public class ParoquiaDao {
     public static Paroquia buscarId(int id) {
         File arquivo = new File(Arquivos.raizParoquias + id + ".txt");
         if (!arquivo.exists()) {
-            System.out.println("Paroquia não encontrado!");
             return null;
         }
 
