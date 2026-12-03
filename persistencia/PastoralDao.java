@@ -45,12 +45,15 @@ public class PastoralDao {
         String[] arquivos = dir.list();
 
         if (arquivos == null) {
-            return pastorais;
+            throw new IllegalStateException(
+                    "Não foi possível acessar a pasta de pastorais!");
         }
 
         for (String arquivo : arquivos) {
-            Pastoral p = leArquivoPastoral(arquivo);
-            pastorais.add(p);
+            if (arquivo.endsWith(".txt")) {
+                Pastoral p = leArquivoPastoral(arquivo);
+                pastorais.add(p);
+            }
         }
 
         return pastorais;

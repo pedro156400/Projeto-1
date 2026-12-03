@@ -41,7 +41,7 @@ public class Membro implements Serializable {
     }
 
     public void setTelefone(String telefone) {
-        if (telefone == null) {
+        if (telefone == null || !telefone.matches("[0-9()\\s-]+")) {
             throw new IllegalArgumentException("Telefone inválido!");
         }
 

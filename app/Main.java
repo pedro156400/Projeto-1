@@ -187,7 +187,7 @@ public class Main {
 
         int id = lerInt("ID da pastoral: ");
 
-        Pastoral p = buscarPastoral(id);
+        Pastoral p = PastoralDao.buscarId(id);
 
         if (p == null) {
             throw new IllegalArgumentException("Pastoral não encontrada!");
@@ -204,7 +204,7 @@ public class Main {
 
         int id = lerInt("ID da pastoral: ");
 
-        Pastoral p = buscarPastoral(id);
+        Pastoral p = PastoralDao.buscarId(id);
 
         if (p == null) {
             throw new IllegalArgumentException("Pastoral não encontrada!");
@@ -222,18 +222,6 @@ public class Main {
         }
 
         resultado(PastoralDao.excluir(p));
-    }
-
-    public static Pastoral buscarPastoral(int id) {
-
-        for (Pastoral p : PastoralDao.listar()) {
-
-            if (p.getId() == id) {
-                return p;
-            }
-        }
-
-        return null;
     }
 
     public static int gerarIdPastoral() {
@@ -338,7 +326,7 @@ public class Main {
 
         int id = lerInt("ID da paróquia: ");
 
-        Paroquia p = buscarParoquia(id);
+        Paroquia p = ParoquiaDao.buscarId(id);
 
         if (p == null) {
             throw new IllegalArgumentException("Paróquia não encontrada!");
@@ -355,25 +343,13 @@ public class Main {
 
         int id = lerInt("ID da paróquia: ");
 
-        Paroquia p = buscarParoquia(id);
+        Paroquia p = ParoquiaDao.buscarId(id);
 
         if (p == null) {
             throw new IllegalArgumentException("Paróquia não encontrada!");
         }
 
         resultado(ParoquiaDao.excluir(p));
-    }
-
-    public static Paroquia buscarParoquia(int id) {
-
-        for (Paroquia p : ParoquiaDao.listar()) {
-
-            if (p.getId() == id) {
-                return p;
-            }
-        }
-
-        return null;
     }
 
     public static int gerarIdParoquia() {
@@ -473,7 +449,7 @@ public class Main {
 
         int id = lerInt("ID do membro: ");
 
-        Membro m = buscarMembro(id);
+        Membro m = MembroDao.buscarId(id);
 
         if (m == null) {
             throw new IllegalArgumentException("Membro não encontrado!");
@@ -490,7 +466,7 @@ public class Main {
 
         int id = lerInt("ID do membro: ");
 
-        Membro m = buscarMembro(id);
+        Membro m = MembroDao.buscarId(id);
 
         if (m == null) {
             throw new IllegalArgumentException("Membro não encontrado!");
@@ -501,24 +477,12 @@ public class Main {
 
     public static void buscarMembroPorId() {
         int id = lerInt("ID do membro: ");
-        Membro m = buscarMembro(id);
+        Membro m = MembroDao.buscarId(id);
         if (m != null) {
             System.out.println(m);
         } else {
             System.out.println("Membro não encontrado!");
         }
-    }
-
-    public static Membro buscarMembro(int id) {
-
-        for (Membro m : MembroDao.listar()) {
-
-            if (m.getId() == id) {
-                return m;
-            }
-        }
-
-        return null;
     }
 
     public static void preencherMembro(Membro m) {
@@ -535,7 +499,7 @@ public class Main {
 
         int idPastoral = lerInt("Digite o ID da pastoral: ");
 
-        Pastoral p = buscarPastoral(idPastoral);
+        Pastoral p = PastoralDao.buscarId(idPastoral);
 
         if (p == null) {
             throw new IllegalArgumentException("Pastoral inexistente!");
