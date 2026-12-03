@@ -10,6 +10,7 @@ import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+import modelo.Membro;
 import modelo.Pastoral;
 
 public class PastoralDao {
@@ -86,24 +87,14 @@ public class PastoralDao {
     }
 
     private static Pastoral leArquivoPastoral(String arquivo) {
-        Pastoral p = new Pastoral();
-        try {
-            ObjectInputStream in = new ObjectInputStream(
-                    new FileInputStream(Arquivos.raizPastorais + arquivo));
-            try {
-                p = (Pastoral) in.readObject();
-            } catch (ClassNotFoundException e) {
-                System.out.println("Classe não encontrada!");
-                e.printStackTrace();
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("Arquivo não encontrado");
-            e.printStackTrace();
-        } catch (IOException e) {
-            System.out.println("Falha ao acessar o arquivo");
-            e.printStackTrace();
+        try (ObjectInputStream in = new ObjectInputStream(
+                new FileInputStream(Arquivos.raizPastorais + arquivo))) {
+
+            return (Pastoral) in.readObject();
+
+        } catch (IOException | ClassNotFoundException | ClassCastException e) {
+            throw new IllegalStateException("Erro ao ler o arquivo!", e);
         }
-        return p;
     }
 
     public static Pastoral buscarId(int id) {
@@ -117,7 +108,7 @@ public class PastoralDao {
 
     public static Pastoral buscarNome(String nome) {
         for (Pastoral p : listar()) {
-            if (p.getNome().equals(nome)) {
+            if (p.getNome().equalsIgnoreCase(nome.trim())) {
                 return p;
             }
         }

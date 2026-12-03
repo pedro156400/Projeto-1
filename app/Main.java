@@ -53,7 +53,7 @@ public class Main {
                         System.out.println("Opção inválida!");
                 }
 
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | IllegalStateException e) {
                 System.out.println("Erro: " + e.getMessage());
             }
 
@@ -94,7 +94,7 @@ public class Main {
         System.out.println("3 - Atualizar");
         System.out.println("4 - Excluir");
         System.out.println("5 - Buscar por Id");
-        System.out.println("6 - Buscar por nome");
+        System.out.println("6 - Buscar por cidade");
         System.out.println("0 - Voltar");
 
         return lerInt("Escolha uma opção: ");
@@ -147,6 +147,8 @@ public class Main {
 
         if (p != null) {
             System.out.println(p);
+        } else {
+            System.out.println("Pastoral não encontrada!");
         }
     }
 

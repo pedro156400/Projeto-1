@@ -92,26 +92,17 @@ public class MembroDao {
     }
 
     private static Membro leArquivoMembro(String arquivo) {
-        Membro m = new Membro();
-        try {
-            ObjectInputStream in = new ObjectInputStream(
-                    new FileInputStream(Arquivos.raizMembros + arquivo));
-            try {
-                m = (Membro) in.readObject();
-            } catch (ClassNotFoundException e) {
-                System.out.println("Classe não encontrada!");
-                e.printStackTrace();
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("Arquivo não encontrado");
-            e.printStackTrace();
-        } catch (IOException e) {
-            System.out.println("Falha ao acessar o arquivo");
-            e.printStackTrace();
+        try (ObjectInputStream in = new ObjectInputStream(
+                new FileInputStream(Arquivos.raizMembros + arquivo))) {
+
+            return (Membro) in.readObject();
+
+        } catch (IOException | ClassNotFoundException | ClassCastException e) {
+            throw new IllegalStateException("Erro ao ler o arquivo!", e);
         }
-        return m;
     }
-    private static Membro buscarId (int id) {
+
+    public static Membro buscarId(int id) {
         File arquivo = new File(Arquivos.raizMembros + id + ".txt");
         if (!arquivo.exists()) {
             System.out.println("Membro não encontrado!");
@@ -119,14 +110,15 @@ public class MembroDao {
         }
         return leArquivoMembro(id + ".txt");
     }
-    private static Membro buscarNome(String nome) {
+
+    public static Membro buscarNome(String nome) {
         for (Membro m : listar()) {
-            if (m.getNome().equals(nome)) {
+            if (m.getNome().equalsIgnoreCase(nome.trim())) {
                 return m;
             }
         }
         System.out.println("Membro não encontrado!");
         return null;
-    
+
     }
 }
