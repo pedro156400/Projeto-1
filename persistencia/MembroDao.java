@@ -116,8 +116,6 @@ public class MembroDao {
                 return m;
             }
         }
-        System.out.println("Membro não encontrado!");
         return null;
-
     }
 }

@@ -297,6 +297,8 @@ public class Main {
 
         if (p != null) {
             System.out.println(p);
+        } else {
+            System.out.println("Paróquia não encontrada!");
         }
     }
 

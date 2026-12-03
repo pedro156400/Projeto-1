@@ -134,7 +134,6 @@ public class ParoquiaDao {
                 return p;
             }
         }
-        System.out.println("Paroquia não encontrado!");
         return null;
     }
 }
