@@ -128,12 +128,16 @@ public class ParoquiaDao {
         return leArquivoParoquia(id + ".txt");
     }
 
-    public static Paroquia buscarCidade(String cidade) {
+    public static List<Paroquia> buscarCidade(String cidade) {
+
+        List<Paroquia> encontradas = new ArrayList<>();
+
         for (Paroquia p : listar()) {
             if (p.getCidade().equalsIgnoreCase(cidade.trim())) {
-                return p;
+                encontradas.add(p);
             }
         }
-        return null;
+
+        return encontradas;
     }
 }

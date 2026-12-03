@@ -1,6 +1,7 @@
 package app;
 
 import java.util.Scanner;
+import java.util.List;
 
 import modelo.Membro;
 import modelo.Paroquia;
@@ -43,7 +44,15 @@ public class Main {
                         menuMembro();
                         break;
                     case 4:
-                        Arquivos.resetarInicializarAgenda();
+                        String confirmar = lerString(
+                                "Deseja apagar todos os cadastros? (S/N): ");
+
+                        if (confirmar.trim().equalsIgnoreCase("S")) {
+                            Arquivos.resetarInicializarAgenda();
+                        } else {
+                            System.out.println("Operação cancelada!");
+                        }
+
                         break;
                     case 0:
                         System.out.println("Encerrando sistema...");
@@ -195,7 +204,26 @@ public class Main {
 
         preencherPastoral(p);
 
-        resultado(PastoralDao.atualizar(p));
+        if (!PastoralDao.atualizar(p)) {
+            resultado(false);
+            return;
+        }
+
+        boolean sucesso = true;
+
+        for (Membro m : MembroDao.listar()) {
+            if (m.getPastoral() != null &&
+                    m.getPastoral().getId() == p.getId()) {
+
+                m.setPastoral(p);
+
+                if (!MembroDao.atualizar(m)) {
+                    sucesso = false;
+                }
+            }
+        }
+
+        resultado(sucesso);
     }
 
     public static void excluirPastoral() {
@@ -303,14 +331,17 @@ public class Main {
     }
 
     public static void buscarParoquiaPorCidade() {
+
         String cidade = lerString("Digite o nome da cidade: ");
 
-        Paroquia p = ParoquiaDao.buscarCidade(cidade);
+        List<Paroquia> paroquias = ParoquiaDao.buscarCidade(cidade);
 
-        if (p != null) {
-            System.out.println(p);
+        if (paroquias.isEmpty()) {
+            System.out.println("Nenhuma paróquia encontrada!");
         } else {
-            System.out.println("Paróquia não encontrada!");
+            for (Paroquia p : paroquias) {
+                System.out.println("ID: " + p.getId() + " | " + p);
+            }
         }
     }
 
