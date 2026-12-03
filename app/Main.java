@@ -401,7 +401,7 @@ public class Main {
 
         p.setNome(lerString("Nome da paróquia: "));
         p.setCidade(lerString("Cidade: "));
-        p.setTelefone(lerString("Telefone: "));
+        p.setTelefone(lerString("Telefone (apenas números): "));
         p.setSacerdote(lerString("Nome do sacerdote: "));
     }
 
@@ -520,7 +520,7 @@ public class Main {
     public static void preencherMembro(Membro m) {
 
         m.setNome(lerString("Nome: "));
-        m.setTelefone(lerString("Telefone: "));
+        m.setTelefone(lerString("Telefone (apenas números): "));
         m.setEmail(lerString("Email: "));
 
         // Escolha da pastoral
